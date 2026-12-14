@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8ee;
+  --color-milk: #fffdf9;
+  --color-blush: #fbdde4;
+  --color-rose: #ee7595;
+  --color-berry: #b92d59;
+  --color-butter: #ffe08a;
+  --color-honey: #f2b73f;
+  --color-mint: #cdeee4;
+  --color-cocoa: #4a2417;
+  --color-ganache: #2c140c;
+  --color-mocha: #7d5648;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 24px 60px -28px rgb(110 45 45 / 0.35);
+  --shadow-lift: 0 40px 70px -30px rgb(110 45 45 / 0.45);
+}
+
+@layer base {
+  body { @apply bg-cream text-cocoa font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; font-optical-sizing: auto; letter-spacing: -0.025em; text-wrap: balance; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-berry); outline-offset: 3px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-45;
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.22em] text-berry; }
+  .title { @apply text-4xl font-medium leading-[1.02] sm:text-5xl lg:text-6xl; }
+  .btn-primary { @apply btn bg-cocoa text-cream shadow-soft hover:bg-berry; }
+  .btn-ghost { @apply btn border border-cocoa/20 bg-milk/60 backdrop-blur hover:border-cocoa; }
+  .field { @apply mt-1.5 w-full rounded-2xl border border-cocoa/15 bg-milk px-4 py-3 text-base outline-none transition focus:border-berry; }
+  .field[aria-invalid="true"] { @apply border-berry bg-blush/40; }
+  .chip { @apply min-h-11 whitespace-nowrap rounded-full border border-cocoa/15 bg-milk px-4 text-sm font-semibold transition hover:border-cocoa aria-pressed:border-cocoa aria-pressed:bg-cocoa aria-pressed:text-cream; }
+}
+
+.grain { background-image: radial-gradient(rgb(74 36 23 / 0.07) 1px, transparent 1px); background-size: 18px 18px; }
+.skeleton { @apply animate-pulse rounded-3xl bg-blush/70; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(3deg); } }
+.bob { animation: bob 6s ease-in-out infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 30s linear infinite; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
